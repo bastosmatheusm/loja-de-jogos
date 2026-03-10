@@ -14,8 +14,22 @@ export class ProdutoService{
     ){}
 
     async findAll(): Promise<Produto[]> {
-    return this.produtoRepository.find({ relations: { categoria: true } });
+    return this.produtoRepository.find({ relations: { categoria: true }, order: { preco: 'ASC' } });
   }
+
+  async findAllDesc(): Promise<Produto[]> {
+    return this.produtoRepository.find({
+      relations: { categoria: true },
+      order: { preco: 'DESC' },
+    });
+  }
+
+  async findAllAlfabetico(): Promise<Produto[]> {
+  return this.produtoRepository.find({
+    relations: { categoria: true },
+    order: { nome: 'ASC' },
+    });
+  }  
 
   async findById(id: number): Promise<Produto> {
     const produto = await this.produtoRepository.findOne({

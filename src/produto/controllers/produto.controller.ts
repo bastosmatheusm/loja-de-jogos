@@ -24,10 +24,16 @@ export class ProdutoController {
     return this.produtoService.findAll();
   }
 
-  @Get('/:id')
+  @Get('/preco/desc')
   @HttpCode(HttpStatus.OK)
-  findById(@Param('id', ParseIntPipe) id: number): Promise<Produto> {
-    return this.produtoService.findById(id);
+  findAllDesc(): Promise<Produto[]> {
+  return this.produtoService.findAllDesc();
+  }
+
+  @Get('/ordem/alfabetica')
+  @HttpCode(HttpStatus.OK)
+  findAllAlfabetico(): Promise<Produto[]> {
+  return this.produtoService.findAllAlfabetico();
   }
 
   @Get('/nome/:nome')
@@ -55,6 +61,12 @@ export class ProdutoController {
     @Param('max', ParseFloatPipe) max: number,
   ): Promise<Produto[]> {
     return this.produtoService.findByFaixaDePreco(min, max);
+  }
+
+  @Get('/:id')
+  @HttpCode(HttpStatus.OK)
+  findById(@Param('id', ParseIntPipe) id: number): Promise<Produto> {
+    return this.produtoService.findById(id);
   }
 
   @Post()

@@ -22,12 +22,10 @@ export class Produto{
     @Column({ length: 500, nullable: false })
     descricao: string;
 
-    @Transform(({ value }: TransformFnParams) => value?.trim())
     @IsNotEmpty()
     @Column({ type: 'decimal', precision: 10, scale: 2, nullable: false, transformer: new NumericTransformer() })
     preco: number;
 
-    @Transform(({ value }: TransformFnParams) => value?.trim())
     @IsNotEmpty()
     @Column({ nullable: false })
     quantidade: number;
